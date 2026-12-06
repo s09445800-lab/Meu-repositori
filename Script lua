@@ -1,0 +1,148 @@
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "MeuMenuRoxo"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Botão flutuante
+local botao = Instance.new("TextButton")
+botao.Name = "BotaoFlutuante"
+botao.Size = UDim2.fromOffset(55, 55)
+botao.Position = UDim2.new(0, 25, 0.5, -27)
+botao.BackgroundColor3 = Color3.fromRGB(130, 65, 255)
+botao.Text = "M"
+botao.TextColor3 = Color3.new(1, 1, 1)
+botao.TextSize = 23
+botao.Font = Enum.Font.GothamBold
+botao.Parent = gui
+
+Instance.new("UICorner", botao).CornerRadius =
+    UDim.new(1, 0)
+
+local borda = Instance.new("UIStroke")
+borda.Color = Color3.fromRGB(195, 150, 255)
+borda.Thickness = 2
+borda.Parent = botao
+
+-- Menu central
+local menu = Instance.new("Frame")
+menu.Size = UDim2.fromOffset(280, 190)
+menu.Position = UDim2.new(0.5, -140, 0.5, -95)
+menu.BackgroundColor3 = Color3.fromRGB(22, 18, 35)
+menu.Visible = false
+menu.Parent = gui
+
+Instance.new("UICorner", menu).CornerRadius =
+    UDim.new(0, 16)
+
+local contorno = Instance.new("UIStroke")
+contorno.Color = Color3.fromRGB(135, 75, 255)
+contorno.Thickness = 2
+contorno.Parent = menu
+
+-- Título
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, -55, 0, 45)
+titulo.Position = UDim2.fromOffset(15, 5)
+titulo.BackgroundTransparency = 1
+titulo.Text = "MEU MENU"
+titulo.TextColor3 = Color3.fromRGB(190, 145, 255)
+titulo.TextSize = 20
+titulo.Font = Enum.Font.GothamBold
+titulo.TextXAlignment = Enum.TextXAlignment.Left
+titulo.Parent = menu
+
+-- Botão fechar
+local fechar = Instance.new("TextButton")
+fechar.Size = UDim2.fromOffset(32, 32)
+fechar.Position = UDim2.new(1, -42, 0, 10)
+fechar.BackgroundColor3 = Color3.fromRGB(65, 35, 95)
+fechar.Text = "X"
+fechar.TextColor3 = Color3.new(1, 1, 1)
+fechar.TextSize = 16
+fechar.Font = Enum.Font.GothamBold
+fechar.Parent = menu
+
+Instance.new("UICorner", fechar).CornerRadius =
+    UDim.new(0, 9)
+
+-- Texto
+local texto = Instance.new("TextLabel")
+texto.Size = UDim2.new(1, -30, 0, 70)
+texto.Position = UDim2.fromOffset(15, 65)
+texto.BackgroundTransparency = 1
+texto.Text = "BEM-VINDO!\nInterface visual"
+texto.TextColor3 = Color3.fromRGB(230, 220, 255)
+texto.TextSize = 16
+texto.Font = Enum.Font.Gotham
+texto.Parent = menu
+
+-- Abrir e fechar
+local function abrirMenu()
+    menu.Visible = true
+    menu.Size = UDim2.fromOffset(0, 0)
+
+    TweenService:Create(
+        menu,
+        TweenInfo.new(0.25, Enum.EasingStyle.Back),
+        {Size = UDim2.fromOffset(280, 190)}
+    ):Play()
+end
+
+botao.MouseButton1Click:Connect(function()
+    menu.Visible = not menu.Visible
+
+    if menu.Visible then
+        menu.Size = UDim2.fromOffset(280, 190)
+    end
+end)
+
+fechar.MouseButton1Click:Connect(function()
+    menu.Visible = false
+end)
+
+-- Arrastar botão
+local dragging = false
+local dragStart
+local startPos
+
+botao.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = botao.Position
+    end
+end)
+
+botao.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.Touch
+    or input.UserInputType == Enum.UserInputType.MouseMovement then
+        local movimento = input
+        movimento.Changed:Connect(function()
+            if movimento.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.Touch
+        or input.UserInputType == Enum.UserInputType.MouseMovement
+    ) then
+        local delta = input.Position - dragStart
+
+        botao.Position = UDim2.new(
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
+            startPos.Y.Offset + delta.Y
+        )
+    end
+end)
