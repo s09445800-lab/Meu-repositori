@@ -1,0 +1,30 @@
+-- Menu flutuante Roblox
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MeuMenu"
+ScreenGui.Parent = game:GetService("CoreGui")
+
+local Botao = Instance.new("TextButton")
+Botao.Size = UDim2.new(0, 45, 0, 45)
+Botao.Position = UDim2.new(0, 20, 0.5, 0)
+Botao.Text = "MENU"
+Botao.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Botao.TextColor3 = Color3.new(1, 1, 1)
+Botao.Parent = ScreenGui
+
+local Menu = Instance.new("Frame")
+Menu.Size = UDim2.new(0, 200, 0, 130)
+Menu.Position = UDim2.new(0.5, -100, 0.5, -65)
+Menu.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Menu.Visible = false
+Menu.Parent = ScreenGui
+
+Botao.MouseButton1Click:Connect(function()
+    Menu.Visible = not Menu.Visible
+end)
+
+local Titulo = Instance.new("TextLabel")
+Titulo.Size = UDim2.new(1, 0, 0, 35)
+Titulo.Text = "MEU SCRIPT"
+Titulo.TextColor3 = Color3.new(1, 1, 1)
+Titulo.BackgroundTransparency = 1
+Titulo.Parent = Menu
