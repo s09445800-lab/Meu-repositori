@@ -1,2 +1,2 @@
-# Meu-repositori
+# Meu-script
 Script roblox
